@@ -1,0 +1,6 @@
+{
+  "name": "Vikki Max V5",
+  "description": "Wingo Predictor AI Engine",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

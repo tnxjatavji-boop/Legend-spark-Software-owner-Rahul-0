@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Vikki Max V5</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Grandstander:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/index.css" />
+</head>
+<body>
+    <!-- OMEGA MAIN APP -->
+    <div id="screenOmega" class="screen active">
+        <div class="toast" id="toast">Copied!</div>
+        <div class="shell">
+            <!-- HOME -->
+            <div class="page active" id="homePage" style="flex-direction:column;">
+                <header class="hdr">
+                    <div class="spacer"></div>
+                    <h1 class="hdr-title">Vikki Max V5</h1>
+                    <div class="spacer"></div>
+                </header>
+                <div class="scroll" id="mainScroll">
+                    <div class="hero-w"><img src="https://iili.io/C3iRFlS.png" alt="Banner" class="hero-img"></div>
+                    <div class="sec-hdr">
+                        <div class="sec-tg"><i class="fas fa-fire" style="color:var(--lb-d);font-size:22px;"></i><span class="sec-t">Best Predictors</span></div>
+                        <div class="live-b"><span class="live-dot"></span>LIVE</div>
+                    </div>
+                    <div class="grid2">
+                        <article class="gc" id="gc-wingo" onclick="navGo('analyzer')">
+                            <div class="gc-img"><span class="slbl on-lbl">Online</span><img src="https://iili.io/C3Q3sn9.png" alt="Wingo"></div>
+                            <div class="gc-info"><h3 class="gc-n">Wingo Predictor</h3><p class="gc-d">Accurate Wingo predictions.</p></div>
+                        </article>
+                    </div>
+                    <div class="blz-w" onclick="navGo('analyzer')"><div class="blz-p"><i class="fas fa-cog fa-spin" style="animation-duration:3s;"></i>BLZ ADVANCE SYSTEM</div></div>
+                    <div style="height:20px;"></div>
+                </div>
+            </div>
+
+            <!-- ANALYZER PAGE -->
+            <div class="page" id="analyzerPage" style="flex-direction:column;">
+                <header class="hdr">
+                    <button class="back-btn nm-btn" onclick="navGo('home')"><i class="fas fa-chevron-left"></i></button>
+                    <h1 class="hdr-title">WINGO ANALYZER</h1>
+                    <div class="spacer"></div>
+                </header>
+                <div class="scroll">
+                    <div class="analyzer-wrap open" id="analyzerWrap" style="margin-top:20px;">
+                        <div class="az-name-strip"><div class="az-badge"><i class="fas fa-microchip"></i>BLZ ADVANCE SYSTEM</div><h2 class="az-h1">WINGO ANALYZER</h2><div class="az-div"><div class="az-dl"></div><i class="fas fa-cube az-di"></i><div class="az-dl"></div></div></div>
+                        <div style="height:16px;"></div>
+                        <div class="st-panel">
+                            <div class="sti"><div class="sti-ico gl"><i class="fas fa-check"></i></div><div class="sti-lbl">MAINTENANCE</div><div class="sti-val">MAX</div></div>
+                            <div class="st-sep"></div>
+                            <div class="sti"><div class="sti-ico"><i class="fas fa-chart-simple"></i></div><div class="sti-lbl">STATUS SCALE MAINTENANCE</div><div class="sti-val pk">— 3/4 —</div></div>
+                            <div class="st-sep"></div>
+                            <div class="sti"><div class="sti-ico"><i class="fas fa-heart-pulse"></i></div><div class="sti-lbl">SYSTEM STATE</div><div class="act-b"><span class="act-dot"></span>ACTIVE</div></div>
+                        </div>
+                        <div style="height:16px;"></div>
+                        <div style="padding:0 20px;display:flex;flex-direction:column;gap:14px;">
+                            <button class="s-btn-nm" onclick="onStartClick()"><div class="sbg-l"><div class="sbg-ico"><i class="fas fa-wand-magic-sparkles"></i></div><span class="sbg-txt">START WINGO PREDICTION</span></div><div class="sbg-arr"><i class="fas fa-chevron-right"></i></div></button>
+                            <div class="t-grid" style="padding:0;"><div class="t-btn nm-btn" id="tbtn30s" onclick="selectTimer('30s')"><i class="fas fa-stopwatch"></i><span>WINGO<br>30S</span></div><div class="t-btn nm-btn" id="tbtn1m" onclick="selectTimer('1m')"><i class="fas fa-stopwatch"></i><span>WINGO<br>1M</span></div></div>
+                            <div class="inst" id="instBox"><div class="inst-ico"><i class="fas fa-stopwatch"></i></div><h2>SELECT WINGO TIMER</h2><p>Click <strong>WINGO 30S</strong> or <strong>WINGO 1M</strong><br>then tap START to begin live prediction.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREDICTION / SIGNAL SYSTEM PAGE -->
+            <div class="page" id="predPage" style="flex-direction:column;">
+                <header class="hdr">
+                    <button class="back-btn nm-btn" onclick="navGo('analyzer')"><i class="fas fa-chevron-left"></i></button>
+                    <h1 class="hdr-title">LIVE SIGNALS</h1>
+                    <div class="spacer"></div>
+                </header>
+                <div class="scroll" style="position:relative;">
+                    <div class="pred-sec open" id="predSec" style="margin-top:10px;">
+                        <div style="height:18px;"></div>
+                        <div class="p3-status">
+                            <div class="p3si"><div class="p3ico"><i class="fas fa-check"></i></div><span class="p3lbl">MAINTENANCE</span><span class="p3val">MAX</span></div>
+                            <div class="p3si"><div class="p3ico nb"><i class="fas fa-chart-bar" style="color:var(--lb-d);"></i></div><span class="p3lbl">STATUS SCALE<br>MAINTENANCE</span><span class="p3val pk">— 3/4 —</span></div>
+                            <div class="p3si"><div class="p3ico"><i class="fas fa-shield-heart"></i></div><span class="p3lbl">SYSTEM STATE</span><div class="p3badge"><div class="gd"></div><span>ACTIVE</span></div></div>
+                        </div>
+                        <div class="s-btn-pink" onclick="onRestartClick()"><div class="ww"><i class="fas fa-wand-magic-sparkles"></i></div><span class="bt">START WINGO PREDICTION</span><div class="ac"><i class="fas fa-chevron-right"></i></div></div>
+                        <div class="pred-timer-grid"><div class="pred-t-btn" id="ptbtn30s" onclick="switchPredTimer('30s')"><i class="fas fa-stopwatch"></i><span>WINGO<br>30S</span></div><div class="pred-t-btn" id="ptbtn1m" onclick="switchPredTimer('1m')"><i class="fas fa-stopwatch"></i><span>WINGO<br>1M</span></div></div>
+                        <div class="info-strip">
+                            <div class="prd-flag"><i class="fas fa-star"></i></div>
+                            <div class="prd-info"><span class="lb">PERIOD</span><span class="vl" id="periodVal">——————</span></div>
+                            <button class="copy-btn" id="copyBtn" onclick="copyPeriod()"><i class="fas fa-clone"></i></button>
+                            <div class="strip-div"></div><div class="tmr-block"><span class="lb">TIMER</span><span class="vl" id="timerVal">00:00</span></div><div class="bolt-ring"><i class="fas fa-bolt"></i></div>
+                        </div>
+                        <div class="an-card" style="position:relative;">
+                            <div class="pred-fetch-overlay" id="predFetchOverlay">
+                                <div class="pfo-ring-outer"><div class="pfo-ring-spin"></div><div class="pfo-ring-spin2"></div><div class="pfo-inner-core"><i class="fas fa-satellite-dish"></i></div></div>
+                                <div class="pfo-title">Dynamic<span>Shift</span> V10</div><div class="pfo-sub" id="pfoSubText">Fetching live data...</div>
+                                <div class="pfo-bar-wrap"><div class="pfo-bar-fill" id="pfoBarFill"></div></div>
+                            </div>
+                            <!-- LAST 5 SECONDS COUNTDOWN OVERLAY -->
+                            <div class="last5-overlay" id="last5Overlay">
+                                <div class="last5-box">
+                                    <span class="last5-title">WINGO TIMER</span>
+                                    <div class="last5-num" id="last5Val">5</div>
+                                    <span class="last5-sub">LOCKING SIGNAL...</span>
+                                </div>
+                            </div>
+                            <div class="an-hdr"><div class="an-hl"><div class="an-pbar"></div><i class="fas fa-brain"></i><span>V10 DYNAMIC SHIFT ENGINE</span></div><div class="sync-b"><div class="gd"></div><span>LIVE</span></div></div>
+                            <div class="res-area" id="resArea"><div class="res-lbl">NEXT PREDICTION</div><div class="res-big W">Analyzing...</div></div>
+                        </div>
+                        <div class="selector-section">
+                            <div class="color-btns">
+                                <div class="cbtn green-btn" id="cbtnGreen" onclick="selectColor('green')"><div class="cbtn-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></div>GREEN</div>
+                                <div class="cbtn violet-btn" id="cbtnViolet" onclick="selectColor('violet')"><div class="cbtn-ic"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2L22 12L12 22L2 12Z" fill="#7b1fa2"/></svg></div>VIOLET</div>
+                                <div class="cbtn red-btn" id="cbtnRed" onclick="selectColor('red')"><div class="cbtn-ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="#c62828"><path d="M12 2c0 0-6 6-6 11a6 6 0 0 0 12 0c0-5-6-11-6-11zm0 16a3 3 0 0 1-3-3c0-2 3-6 3-6s3 4 3 6a3 3 0 0 1-3 3z"/></svg></div>RED</div>
+                            </div>
+                            <div class="num-balls-grid">
+                                <div class="num-balls-row">
+                                    <div class="nball" id="nball0" onclick="selectNum(0)"><div class="wingo-ball win-split-red"><div class="wb-inner"><span class="wb-num-red">0</span></div></div></div>
+                                    <div class="nball" id="nball1" onclick="selectNum(1)"><div class="wingo-ball win-green"><div class="wb-inner"><span class="wb-num-green">1</span></div></div></div>
+                                    <div class="nball" id="nball2" onclick="selectNum(2)"><div class="wingo-ball win-red"><div class="wb-inner"><span class="wb-num-red">2</span></div></div></div>
+                                    <div class="nball" id="nball3" onclick="selectNum(3)"><div class="wingo-ball win-green"><div class="wb-inner"><span class="wb-num-green">3</span></div></div></div>
+                                    <div class="nball" id="nball4" onclick="selectNum(4)"><div class="wingo-ball win-red"><div class="wb-inner"><span class="wb-num-red">4</span></div></div></div>
+                                </div>
+                                <div class="num-balls-row">
+                                    <div class="nball" id="nball5" onclick="selectNum(5)"><div class="wingo-ball win-split-green"><div class="wb-inner"><span class="wb-num-green">5</span></div></div></div>
+                                    <div class="nball" id="nball6" onclick="selectNum(6)"><div class="wingo-ball win-red"><div class="wb-inner"><span class="wb-num-red">6</span></div></div></div>
+                                    <div class="nball" id="nball7" onclick="selectNum(7)"><div class="wingo-ball win-green"><div class="wb-inner"><span class="wb-num-green">7</span></div></div></div>
+                                    <div class="nball" id="nball8" onclick="selectNum(8)"><div class="wingo-ball win-red"><div class="wb-inner"><span class="wb-num-red">8</span></div></div></div>
+                                    <div class="nball" id="nball9" onclick="selectNum(9)"><div class="wingo-ball win-green"><div class="wb-inner"><span class="wb-num-green">9</span></div></div></div>
+                                </div>
+                            </div>
+                            <div class="bs-btns"><div class="bsbtn big-btn" id="bsbtnBig" onclick="selectBS('big')">BIG</div><div class="bsbtn small-btn" id="bsbtnSmall" onclick="selectBS('small')">SMALL</div></div>
+                        </div>
+                        <div class="hist-wrap">
+                            <div class="hist-hdr-row"><span>Period</span><span>Number</span><span>Big Small</span><span>Color</span></div>
+                            <div id="histList"><div class="empty"><i class="fas fa-database"></i>Waiting for data...</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HISTORY -->
+            <div class="page" id="histPage" style="flex-direction:column;">
+                <div class="hist-pg-hdr">
+                    <h1 class="hist-pg-title">Prediction History</h1>
+                    <div class="hist-pg-badge" id="histPgBadge">WINGO 1M</div>
+                </div>
+                <div class="hist-pg-scroll" id="histPgList">
+                    <div class="hist-empty-state" id="histEmptyState">
+                        <div class="hist-empty-ico"><i class="fas fa-clock-rotate-left"></i></div>
+                        <div class="hist-empty-title">No Predictions Yet</div>
+                        <div class="hist-empty-sub">Start a Wingo prediction and<br>history will appear here automatically.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="page" id="profilePage" style="flex-direction:column;">
+                <div class="prof-hdr"><h1 class="prof-hdr-title">Profile &amp; Settings</h1></div>
+                <div class="prof-scroll">
+                    <div class="section-title">Preferences</div>
+                    <div class="pcard">
+                        <div class="list-item"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></div><div class="item-text"><h4>Push Alerts</h4><p>Receive important updates</p></div><label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                        <div class="list-item"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></div><div class="item-text"><h4>Quick Sign-In</h4><p>Save login details securely</p></div><label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                        <div class="list-item"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div><div class="item-text"><h4>Smart Betting</h4><p>AI-powered bet suggestions</p></div><label class="toggle-switch"><input type="checkbox"><span class="slider"></span></label></div>
+                        <div class="list-item"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path><path d="M6 14v-1a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v5.5a8.5 8.5 0 0 0 17 0V12a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path></svg></div><div class="item-text"><h4>Manual Betting</h4><p>Place bets manually</p></div><label class="toggle-switch"><input type="checkbox"><span class="slider"></span></label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATS SCREEN -->
+            <div id="statsScreen">
+                <div class="stats-hdr">
+                    <div class="stats-logo-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 12px rgba(217,119,6,0.3);"><i class="fas fa-crown" style="color:#fff;"></i></div>
+                    <div class="stats-title-wrap"><div class="stats-title" style="letter-spacing:1px; font-weight:900;"><span class="stats-title-diamond" style="color:#d97706;">&#9830;</span>TOP TRADERS<span class="stats-title-diamond" style="color:#d97706;">&#9830;</span></div></div>
+                    <button class="stats-close-btn" onclick="closeStats()">&#x2715;</button>
+                </div>
+                <div class="stats-scroll">
+                    <div class="traders-container">
+                        <!-- Podium -->
+                        <div class="podium-wrap" id="leaderboardPodium">
+                            <!-- Loaded dynamically -->
+                        </div>
+
+                        <!-- 12 Hours Refresh Timer -->
+                        <div class="leaderboard-timer-card">
+                            <div class="leaderboard-timer-left">
+                                <i class="fas fa-rotate"></i>
+                                <span>12H ROTATION TIMER</span>
+                            </div>
+                            <div class="leaderboard-timer-right" id="leaderboardTimerVal">
+                                12:00:00
+                            </div>
+                        </div>
+
+                        <!-- Leaderboard List (Ranks 4-10) -->
+                        <div class="traders-list" id="leaderboardList">
+                            <!-- Listed dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTTOM NAV -->
+            <div class="nav-wrap">
+                <nav class="nav">
+                    <span class="ni on" id="navHome" onclick="navGo('home')">
+                        <div class="ni-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+                        <span>Home</span>
+                    </span>
+                    <div class="fab-w" onclick="openStats()">
+                        <button class="fab" style="background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 15px rgba(217,119,6,0.55);"><div class="fab-pulse" style="border-color:#f59e0b;"></div><i class="fas fa-crown" style="color:#fff;"></i></button>
+                        <span class="fab-lbl"></span>
+                    </div>
+                    <span class="ni" id="navHistory" onclick="navGo('history')">
+                        <div class="ni-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="3 9 21 9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+                        <span>History</span>
+                    </span>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT POPUP -->
+    <div id="resultPopupOverlay" class="result-popup-overlay">
+        <div class="result-popup-card" id="resultPopupCard">
+            <div class="rp-header" id="rpHeader">
+                <div class="rp-icon-badge" id="rpIconBadge"><i class="fas fa-rocket"></i></div>
+            </div>
+            <div class="rp-title" id="rpTitle">Congratulations</div>
+            
+            <div class="rp-results-container">
+                <div class="rp-results-label">Lottery results</div>
+                <div class="rp-results-badges">
+                    <span class="rp-badge" id="rpColorBg">Green</span>
+                    <span class="rp-badge num-badge" id="rpNumBadge">7</span>
+                    <span class="rp-badge size-badge" id="rpSizeBadge">Big</span>
+                </div>
+            </div>
+            
+            <div class="rp-ticket">
+                <div class="rp-ticket-content">
+                    <div class="rp-ticket-status" id="rpTicketStatus">Win</div>
+                    <div class="rp-ticket-period" id="rpTicketPeriod">Period: Wingo 30s<br>2026...</div>
+                </div>
+            </div>
+            
+            <div class="rp-progress-bar-wrap">
+                <div class="rp-progress-bar" id="rpProgressBar"></div>
+            </div>
+            
+            <div class="rp-auto-close"><i class="fas fa-history" style="opacity:0.65;"></i> 3 seconds auto close</div>
+            
+            <button class="rp-close-btn" onclick="closeResultPopup()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- ACCURACY BOOSTER POPUP (ON LOSS) -->
+    <div id="accuracyPopupOverlay" class="accuracy-popup-overlay">
+        <div class="accuracy-popup-card" id="accuracyPopupCard">
+            <div class="ap-header">
+                <div class="ap-icon-badge"><i class="fas fa-bolt"></i></div>
+            </div>
+            
+            <div class="ap-title">Active 99% Accuracy</div>
+            
+            <div class="ap-description">
+                A Loss is Detected! Boost your signal node to prevent next losses.
+                <div class="ap-features">
+                    <div class="ap-feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>99.8% Premium Accuracy Node</span>
+                    </div>
+                    <div class="ap-feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Auto Loss-Recovery Protocol</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="ap-active-btn" id="apActiveBtn" onclick="onActiveAccuracyClick()">
+                <i class="fas fa-power-off"></i> <span>ACTIVE 99% ACCURACY</span>
+            </button>
+            
+            <button class="ap-close-btn" onclick="closeAccuracyPopup()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <div class="toast" id="globalToast"></div>
+    
+    <a href="https://t.me/Trading_kingspark" target="_blank" class="floating-telegram" id="floatingTelegramBtn" title="Join Telegram Group">
+        <svg viewBox="0 0 24 24">
+            <path d="M19.89 4.89l-16.7 6.44c-1.13.45-1.12 1.09-.2 1.38l4.29 1.34 9.94-6.27c.47-.29.9-.13.54.19l-8.05 7.27-.31 4.7c.46 0 .66-.21.92-.47l2.21-2.15 4.6 3.4c.85.47 1.46.23 1.67-.78l3.02-14.23c.31-1.24-.47-1.8-1.28-1.45z"/>
+        </svg>
+    </a>
+    
+    <script>
+        function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+        
+        function getBallHTML(num) {
+            let cls = "", clr = "";
+            if(num === 0) { cls = "win-split-red"; clr = "red"; }
+            else if(num === 5) { cls = "win-split-green"; clr = "green"; }
+            else if([1,3,7,9].includes(num)) { cls = "win-green"; clr = "green"; }
+            else { cls = "win-red"; clr = "red"; }
+            return `<div class="wingo-ball ${cls}"><div class="wb-inner"><span class="wb-num-${clr}">${num}</span></div></div>`;
+        }
+        
+        const PAGES=['home','analyzer','pred','history'],NAV_IDS={home:'navHome',history:'navHistory'},PAGE_IDS={home:'homePage',analyzer:'analyzerPage',pred:'predPage',history:'histPage'};let currentPage='home';
+        function navGo(page){if(currentPage===page)return;PAGES.forEach(p=>{const e=document.getElementById(PAGE_IDS[p]);if(e)e.classList.toggle('active',p===page);}); Object.keys(NAV_IDS).forEach(k=>{const e=document.getElementById(NAV_IDS[k]);if(e)e.classList.toggle('on',k===page);});currentPage=page;if(page==='history')renderHistoryPage();}
+        document.addEventListener('DOMContentLoaded',function(){function sn(){const nw=document.querySelector('.nav-wrap');if(nw){const h=nw.getBoundingClientRect().height;if(h>0)document.documentElement.style.setProperty('--nav-h',h+'px');}} sn();window.addEventListener('resize',sn); 
+        });
+        function numColorClass(n){const v=parseInt(n);if(v===0||v===5)return'violet';if([1,3,7,9].includes(v))return'green';return'red';}
+        function numColorLabel(n){const v=parseInt(n);if(v===0||v===5||[1,3,7,9].includes(v))return v===0?'RED':v===5?'GREEN':'GREEN';return'RED';}
+        function z(n){return String(n).padStart(2,'0');} function z4(n){return String(n).padStart(4,'0');} function utcDateStr(d){return ''+d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate());}
+        function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
+        let resultPopupTimeout = null;
+        let lastWasLoss = false;
+
+        function showAccuracyPopup(){
+            // Warm-up/Reset button to interactive default state
+            const btn = document.getElementById('apActiveBtn');
+            btn.className = 'ap-active-btn';
+            btn.innerHTML = `<i class="fas fa-power-off"></i> <span>ACTIVE 99% ACCURACY</span>`;
+            
+            // Show overlay
+            const o = document.getElementById('accuracyPopupOverlay');
+            o.style.display = 'flex';
+            o.offsetHeight; // force layout
+            o.classList.add('show');
+        }
+
+        function closeAccuracyPopup(){
+            const o = document.getElementById('accuracyPopupOverlay');
+            o.classList.remove('show');
+            setTimeout(() => {
+                o.style.display = 'none';
+            }, 350);
+        }
+
+        function onActiveAccuracyClick(){
+            const btn = document.getElementById('apActiveBtn');
+            if (btn.classList.contains('loading') || btn.classList.contains('activated')) return;
+            
+            // Play a high-tech tap audio context frequency if context exists
+            if (audioCtx) {
+                try {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start(audioCtx.currentTime);
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } catch(err) {}
+            }
+            
+            // Set loading state
+            btn.classList.add('loading');
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>CONNECTING TO VIP NODE...</span>`;
+            
+            // Mimic high-tech server handshake sequence
+            setTimeout(() => {
+                btn.className = 'ap-active-btn activated';
+                btn.innerHTML = `<i class="fas fa-check-double"></i> <span>99% ACCURACY ACTIVATED</span>`;
+                showToast("99% Accuracy Booster Activated Successfully!");
+                window.location.href = "https://example.com";
+            }, 1000);
+        }
+
+        function showResultPopup(pred){
+            const o=document.getElementById('resultPopupOverlay');
+            const c=document.getElementById('resultPopupCard');
+            const ti=document.getElementById('rpTitle');
+            const bg=document.getElementById('rpColorBg');
+            const nb=document.getElementById('rpNumBadge');
+            const sb=document.getElementById('rpSizeBadge');
+            const ts=document.getElementById('rpTicketStatus');
+            const tp=document.getElementById('rpTicketPeriod');
+            const ib=document.getElementById('rpIconBadge');
+            const pb=document.getElementById('rpProgressBar');
+            
+            if(resultPopupTimeout) {
+                clearTimeout(resultPopupTimeout);
+                resultPopupTimeout = null;
+            }
+            
+            // Clear prior confetti particles
+            o.querySelectorAll('.confetti').forEach(el => el.remove());
+            
+            c.className='result-popup-card';
+            if(pred.status==='win'){
+                lastWasLoss = false;
+                c.classList.add('win-theme');
+                ti.textContent='Congratulations';
+                ts.textContent='+ Win';
+                if(ib) ib.innerHTML = '<i class="fas fa-trophy"></i>';
+                
+                // Spawn beautiful falling confetti particles for winning vibes!
+                const colors = ['#f59e0b', '#34d399', '#60a5fa', '#a78bfa', '#f43f5e', '#ffffff', '#fbbf24'];
+                for(let i = 0; i < 40; i++) {
+                     const confetti = document.createElement('div');
+                     confetti.className = 'confetti';
+                     confetti.style.left = (Math.random() * 100) + 'vw';
+                     confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                     confetti.style.setProperty('--drift', (Math.random() * 140 - 70) + 'px');
+                     confetti.style.setProperty('--fall-duration', (1.8 + Math.random() * 1.5) + 's');
+                     confetti.style.transform = 'scale(' + (0.5 + Math.random() * 0.9) + ')';
+                     o.appendChild(confetti);
+                }
+            } else {
+                lastWasLoss = true;
+                c.classList.add('loss-theme');
+                ti.textContent='Better Luck!';
+                ts.textContent='Lose';
+                if(ib) ib.innerHTML = '<i class="fas fa-heart-broken"></i>';
+            }
+            
+            const tc=pred.actualColor.charAt(0).toUpperCase()+pred.actualColor.slice(1).toLowerCase();
+            bg.className='rp-badge '+tc;
+            bg.textContent=pred.actualColor;
+            
+            nb.className='rp-badge num-badge '+tc;
+            nb.textContent=pred.actualNum;
+            
+            sb.className='rp-badge size-badge '+pred.actualBS.charAt(0).toUpperCase()+pred.actualBS.slice(1).toLowerCase();
+            sb.textContent=pred.actualBS;
+            
+            tp.innerHTML=`Period: ${pred.game||'Wingo'}<br>${pred.period}`;
+            
+            // Animate progress bar scale elegantly over 3000ms
+            if(pb) {
+                pb.style.transition = 'none';
+                pb.style.transform = 'scaleX(1)';
+                pb.offsetHeight; // force repaint flow state
+                pb.style.transition = 'transform 3000ms linear';
+                pb.style.transform = 'scaleX(0)';
+            }
+            
+            o.classList.add('show');
+            resultPopupTimeout = setTimeout(closeResultPopup, 3000);
+        }
+        function closeResultPopup(){
+            if(resultPopupTimeout) {
+                clearTimeout(resultPopupTimeout);
+                resultPopupTimeout = null;
+            }
+            document.getElementById('resultPopupOverlay').classList.remove('show');
+            // Remove confetti pieces after delay to clean up memory
+            setTimeout(() => {
+                document.getElementById('resultPopupOverlay').querySelectorAll('.confetti').forEach(el => el.remove());
+            }, 400);
+
+            // If it was a loss, auto open the 99% accuracy popup
+            if (lastWasLoss) {
+                setTimeout(() => {
+                    showAccuracyPopup();
+                }, 410);
+                lastWasLoss = false;
+            }
+        }
+        const predHistory=[];let maxHistEntries=50;
+        function addHistoryEntry(e){predHistory.unshift(e);if(predHistory.length>maxHistEntries)predHistory.pop();if(currentPage==='history')renderHistoryPage();}
+        function readItemGeneric(i){const n=parseInt(i.number??i.openCode??i.Number??'0'),r=i.issueNumber??i.periodNumber??i.IssueNumber??i.issue??i.period??'';return{period:String(r),actualBS:n>=5?'BIG':'SMALL',actualColor:numColorLabel(n),actualNum:n};}
+        function resolvePendingForList(list,g){if(!list||!list.length||!predHistory.length)return;let c=false;const m={},m6={};list.slice(0,80).forEach(i=>{const ri=readItemGeneric(i);if(ri.period){m[ri.period]=ri;const sh=ri.period.slice(-6);if(sh)m6[sh]=ri;}});predHistory.forEach(e=>{if(e.status!=='pending')return;if(g&&e.game!==g)return;const wF=String(e.predictedForFull),wS=wF.slice(-6);const f=m[wF]||m6[wS]||null;if(!f)return;const w=(e.predictedBS===f.actualBS);let delayMs=0;if(typeof currentRem==='number'&&currentRem>0&&currentRem<=15){delayMs=(currentRem*1000)+500;}if(delayMs>0){setTimeout(()=>{e.status=w?'win':'loss';e.actualBS=f.actualBS;e.actualColor=f.actualColor;e.actualNum=f.actualNum;showResultPopup(e);if(currentPage==='history')renderHistoryPage();},delayMs);}else{e.status=w?'win':'loss';e.actualBS=f.actualBS;e.actualColor=f.actualColor;e.actualNum=f.actualNum;c=true;showResultPopup(e);}});if(c&&currentPage==='history')renderHistoryPage();}
+        let bgPollInterval=null;
+        async function bgFetchAndResolve(){const hp=predHistory.some(e=>e.status==='pending');if(!hp)return;for(const t of ['1m','30s']){const ts=Date.now(),u=t==='1m'?`https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?pageSize=50&pageNo=1&ts=${ts}`:`https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?pageSize=50&pageNo=1&ts=${ts}`;const l=await _fetchWithFallback(u).catch(()=>null);if(l&&l.length>0)resolvePendingForList(l,'WINGO '+(t==='1m'?'1M':'30S'));}}
+        function startBgPolling(){if(bgPollInterval)return;bgFetchAndResolve();bgPollInterval=setInterval(bgFetchAndResolve,3000);}
+        function stopBgPolling(){if(bgPollInterval){clearInterval(bgPollInterval);bgPollInterval=null;}}
+        function renderHistoryPage(){const l=document.getElementById('histPgList'),e=document.getElementById('histEmptyState'),b=document.getElementById('histPgBadge');if(currentSelTimer)b.textContent='WINGO '+currentSelTimer.toUpperCase();if(predHistory.length===0){e.style.display='flex';[...l.querySelectorAll('.pred-round-card')].forEach(c=>c.remove());return;} e.style.display='none';[...l.querySelectorAll('.pred-round-card')].forEach(c=>c.remove());predHistory.forEach(x=>{const c=document.createElement('div');c.className='pred-round-card';const iW=x.status==='win',iL=x.status==='loss',iP=x.status==='pending';const hc=iW?'win-hdr':iL?'loss-hdr':'pending-hdr';const gt=x.game?x.game:'WINGO 1M';const iJ=!iP&&x.predictedNum!==null&&x.actualNum!==null&&x.predictedNum===x.actualNum;let sb=iP?`<div class="prc-status-summary pending-badge"><i class="fas fa-hourglass-half"></i> PENDING</div>`:iW?`<div class="prc-status-summary win-badge"><i class="fas fa-trophy"></i> WIN</div>`:`<div class="prc-status-summary loss-badge"><i class="fas fa-times-circle"></i> LOSS</div>`;if(iJ)sb=`<div class="prc-status-summary" style="background:linear-gradient(135deg,rgba(251,191,36,.35),rgba(245,158,11,.2));color:#b45309;border:1.5px solid rgba(251,191,36,.6);box-shadow:0 2px 12px rgba(251,191,36,.25);"><i class="fas fa-trophy" style="color:#f59e0b;"></i> JKPT</div>`;function sh(s){return s==='win'?`<div class="prc-win-ico"><i class="fas fa-check"></i></div>`:s==='loss'?`<div class="prc-loss-ico"><i class="fas fa-times"></i></div>`:`<div class="prc-pending-ico"><i class="fas fa-hourglass-half" style="color:#0288d1;font-size:12px;"></i></div>`;} const bc=iW?'win-bar':iL?'loss-bar':'pending-bar',pc=iW?'win-c':iL?'loss-c':'';const bsS=iP?'pending':(x.predictedBS===x.actualBS?'win':'loss'),bsA=x.actualBS?`<span class="prc-actual-val ${x.actualBS.toLowerCase()}">${x.actualBS}</span>`:`<span class="prc-actual-val pending">—</span>`;const clS=iP?'pending':(x.predictedColor===x.actualColor?'win':'loss'),clA=x.actualColor?`<span class="prc-actual-val ${x.actualColor.toLowerCase()}">${x.actualColor}</span>`:`<span class="prc-actual-val pending">—</span>`;const nmS=iP?'pending':(x.predictedNum===x.actualNum?'win':'loss'),nmA=(x.actualNum!==null&&x.actualNum!==undefined)?`<span class="prc-actual-val num">${x.actualNum}</span>`:`<span class="prc-actual-val pending">—</span>`;c.innerHTML=`<div class="prc-hdr ${hc}"><div style="display:flex;flex-direction:column;gap:2px;"><div class="prc-round">PERIOD <span>#${x.period}</span></div><div class="prc-game-tag" style="width:fit-content;">${gt}</div></div>${sb}</div><div class="prc-labels"><div class="prc-col-lbl">PREDICTED</div><div class="prc-col-lbl">ACTUAL</div><div class="prc-col-lbl">STATUS</div></div><div class="prc-rows"><div class="prc-row ${bsS==='win'?'row-win':bsS==='loss'?'row-loss':''}"><span class="prc-pred-val ${x.predictedBS.toLowerCase()}">${x.predictedBS}</span>${bsA}<div class="prc-status-ico">${sh(bsS)}</div></div><div class="prc-row ${clS==='win'?'row-win':clS==='loss'?'row-loss':''}"><span class="prc-pred-val ${x.predictedColor.toLowerCase()}">${x.predictedColor}</span>${clA}<div class="prc-status-ico">${sh(clS)}</div></div><div class="prc-row ${nmS==='win'?'row-win':nmS==='loss'?'row-loss':''}"><span class="prc-pred-val num">${x.predictedNum}</span><span style="display:flex;align-items:center;justify-content:center;">${nmA}</span><div class="prc-status-ico">${sh(nmS)}</div></div></div><div class="prc-conf"><div class="prc-conf-row"><span class="prc-conf-lbl">CONFIDENCE</span><div class="prc-conf-bar"><div class="prc-conf-fill ${bc}" style="width:${x.conf}%"></div></div><span class="prc-conf-pct ${pc}">${x.conf}%</span></div></div>`;l.appendChild(c);});}
+        let selTimer=null,currentSelTimer=null,cdInterval=null,apiInterval=null,wingoOpen=false,lastPeriodId=null,currentPeriodFull='',lastPredicted=null,currentRem=99;const CARDS=['wingo'];
+        function selectCard(id){CARDS.forEach(c=>{document.getElementById('gc-'+c).classList.toggle('selected',c===id);});if(id!=='wingo'){wingoOpen=false;stopAll();document.getElementById('analyzerWrap').classList.remove('open');document.getElementById('predSec').classList.remove('open');resetTimerBtns();selTimer=null;} if(id==='wingo'){navGo('analyzer');}}
+        function selectTimer(t){selTimer=t;document.getElementById('tbtn30s').classList.toggle('sel',t==='30s');document.getElementById('tbtn1m').classList.toggle('sel',t==='1m');document.getElementById('instBox').innerHTML=`<div class="inst-ico"><i class="fas fa-check-circle"></i></div><h2>WINGO ${t==='30s'?'30 SEC':'1 MIN'} SELECTED</h2><p>Now tap <strong>START WINGO PREDICTION</strong><br>to begin live analysis.</p>`;}
+        function resetTimerBtns(){document.getElementById('tbtn30s').classList.remove('sel');document.getElementById('tbtn1m').classList.remove('sel');document.getElementById('instBox').innerHTML=`<div class="inst-ico"><i class="fas fa-stopwatch"></i></div><h2>SELECT WINGO TIMER</h2><p>Click <strong>WINGO 30S</strong> or <strong>WINGO 1M</strong><br>then tap START to begin live prediction.</p>`;}
+        function onStartClick(){if(!selTimer){const b=document.getElementById('instBox');b.style.boxShadow='inset 4px 4px 10px rgba(2,136,209,.2),inset -4px -4px 10px rgba(255,255,255,.5)';setTimeout(()=>{b.style.boxShadow='';},700);document.getElementById('instBox').innerHTML=`<div class="inst-ico"><i class="fas fa-exclamation-triangle"></i></div><h2>SELECT A TIMER FIRST!</h2><p>Tap <strong>WINGO 30S</strong> or <strong>WINGO 1M</strong><br>before starting.</p>`;return;} navGo('pred');activatePred(selTimer);}
+        function onRestartClick(){stopAll();navGo('analyzer');}
+        function switchPredTimer(t){selTimer=t;currentSelTimer=t;document.getElementById('ptbtn30s').classList.toggle('sel',t==='30s');document.getElementById('ptbtn1m').classList.toggle('sel',t==='1m');document.getElementById('tbtn30s').classList.toggle('sel',t==='30s');document.getElementById('tbtn1m').classList.toggle('sel',t==='1m');stopAll();resetPred();startCountdown(t);fetchData(t);apiInterval=setInterval(()=>fetchData(t),5000);showToast('Switched to WINGO '+(t==='30s'?'30S':'1M'));}
+        function activatePred(t){currentSelTimer=t;stopAll();resetPred();document.getElementById('predSec').classList.add('open');document.getElementById('ptbtn30s').classList.toggle('sel',t==='30s');document.getElementById('ptbtn1m').classList.toggle('sel',t==='1m');setTimeout(()=>{document.getElementById('predSec').scrollIntoView({behavior:'smooth',block:'start'});},300);startCountdown(t);fetchData(t);apiInterval=setInterval(()=>fetchData(t),5000);}
+        function stopAll(){if(cdInterval){clearInterval(cdInterval);cdInterval=null;} if(apiInterval){clearInterval(apiInterval);apiInterval=null;}}
+        function resetPred(){lastPeriodId=null;currentPeriodFull='';document.getElementById('resArea').innerHTML=`<div class="res-lbl">NEXT PREDICTION</div><div class="res-big W">Analyzing...</div>`;document.getElementById('histList').innerHTML='<div class="empty"><i class="fas fa-database"></i>Loading...</div>';document.getElementById('periodVal').textContent='——————';document.getElementById('timerVal').textContent='00:00';clearBallSelections();document.getElementById('bsbtnBig').classList.remove('active');document.getElementById('bsbtnSmall').classList.remove('active');clearColorSelections();document.querySelector('.selector-section')?.classList.remove('locked');const cov=document.getElementById('last5Overlay');if(cov)cov.style.display='none';}
+        
+        let audioCtx = null;
+        function playTickSound(remaining) {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                if (remaining === 0) {
+                    // Double sweeping synth tone on target lock (0)
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.35);
+                    gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                    osc.start(audioCtx.currentTime);
+                    osc.stop(audioCtx.currentTime + 0.40);
+                } else {
+                    // Crisp high-tech digital beep tap
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+                    osc.start(audioCtx.currentTime);
+                    osc.stop(audioCtx.currentTime + 0.15);
+                }
+            } catch (e) {
+                console.warn("Audio Context blocked or not supported on this device/interaction mode:", e);
+            }
+        }
+
+        function startCountdown(t){
+            function tick(){
+                const n=new Date();
+                let p,r;
+                if(t==='1m'){
+                    const u=n.getUTCSeconds();
+                    r=60-u;
+                    const tm=n.getUTCHours()*60+n.getUTCMinutes();
+                    p=utcDateStr(n)+'1000'+(10001+tm);
+                }else{
+                    const i=new Date(n.getTime()+5.5*3600000);
+                    const h=i.getUTCHours(),m=i.getUTCMinutes(),s=i.getUTCSeconds();
+                    let e=(h*3600+m*60+s)-(5*3600+30*60);
+                    if(e<0)e=0;
+                    p=utcDateStr(i)+'100005'+z4(Math.floor(e/30)+1);
+                    r=30-(n.getUTCSeconds()%30);
+                }
+                document.getElementById('periodVal').textContent=String(p).slice(-6);
+                currentPeriodFull=p;
+                currentRem=r;
+                document.getElementById('timerVal').textContent='00:'+z(r);
+                const cov=document.getElementById('last5Overlay');
+                const cval=document.getElementById('last5Val');
+                if(r<=5){
+                    if(cov)cov.style.display='flex';
+                    if(cval){
+                        const txt=z(r);
+                        if(cval.textContent!==txt){
+                            cval.textContent=txt;
+                            cval.classList.remove('pop-active');
+                            void cval.offsetWidth;
+                            cval.classList.add('pop-active');
+                            const sub=cov.querySelector('.last5-sub');
+                            if(sub)sub.textContent=r===0?'REFRESHING...':'LOCKING SIGNAL...';
+                            
+                            // Play high-fidelity synthesized tick sound
+                            playTickSound(r);
+                        }
+                    }
+                }else{
+                    if(cov)cov.style.display='none';
+                }
+            }
+            tick();
+            cdInterval=setInterval(tick,1000);
+        }
+        function copyPeriod(){const t=currentPeriodFull||document.getElementById('periodVal').textContent;if(!t||t==='——————')return;try{navigator.clipboard.writeText(t).then(()=>showToast('Period Copied!'));}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);showToast('Period Copied!');} const b=document.getElementById('copyBtn');b.classList.add('copied');setTimeout(()=>b.classList.remove('copied'),1200);}
+        function safeParseJSON(t){return JSON.parse(t.replace(/"(issueNumber|periodNumber|IssueNumber|PeriodNumber|issue|period)"\s*:\s*(\d{6,})/g,'"$1":"$2"'));}
+        const PROXIES=[u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,u=>`https://corsproxy.io/?${encodeURIComponent(u)}`,u=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`];
+        async function _fetchWithFallback(u){try{const r=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(4000)});if(r.ok){const d=safeParseJSON(await r.text());const l=d?.data?.list||d?.list;if(l?.length>0)return l;}}catch(e){} for(const p of PROXIES){try{const r=await fetch(p(u),{cache:'no-store',signal:AbortSignal.timeout(5000)});if(r.ok){const d=safeParseJSON(await r.text());const l=d?.data?.list||d?.list;if(l?.length>0)return l;}}catch(e){}} return null;}
+        async function fetchData(t){const ts=Date.now(),u=t==='1m'?`https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?pageSize=50&pageNo=1&ts=${ts}`:`https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?pageSize=50&pageNo=1&ts=${ts}`;const l=await _fetchWithFallback(u);if(l&&l.length>0){renderHistory(l);const r=l[0];const topP=String(r.issueNumber??r.periodNumber??r.IssueNumber??r.issue??r.period??'');resolvePendingForList(l,'WINGO '+(t==='30s'?'30S':'1M'));if(topP&&topP!==String(lastPeriodId)){lastPeriodId=topP;makePrediction(l,t);}}else{document.getElementById('histList').innerHTML='<div class="empty"><i class="fas fa-wifi"></i>Connecting to live server...</div>';}}
+        function renderHistory(l){let h='';const clrs={green:'#10b981',red:'#ef4444',violet:'#a855f7'};for(const i of l.slice(0,10)){const num=i.number??i.openCode??i.Number??'?';const p=i.issueNumber??i.periodNumber??i.IssueNumber??'—';const n=parseInt(num);const ib=n>=5;const cC=numColorClass(n);const hc=clrs[cC]||'#333';h+=`<div class="hist-row"><span class="hp">${String(p).slice(-6)}</span><div class="hn-img" style="display:flex;align-items:center;justify-content:center;"><span style="font-size:24px;font-weight:900;color:${hc};font-family:'Inter',sans-serif;">${num}</span></div><span class="hbs ${ib?'B':'S'}">${ib?'Big':'Small'}</span><div class="hclr"><div class="hclr-dot ${cC}"></div></div></div>`;} document.getElementById('histList').innerHTML=h||'<div class="empty">No data</div>';}
+        function incPeriod(p){try{return String(BigInt(String(p))+1n);}catch(e){return String(p);}}
+        function _mkRng(se){let s=se>>>0;return function(){s+=0x6D2B79F5;let t=Math.imul(s^s>>>15,1|s);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296;};}
+        function _buildSeed(ps,sq){let h=0;const s=String(ps)+sq.slice(0,10).join('');for(let i=0;i<s.length;i++){h=Math.imul(31,h)+s.charCodeAt(i)|0;} return Math.abs(h);}
+        function _markovScore(sq){if(sq.length<8)return 0;const bs=sq.map(x=>x>=5?'B':'S');const t3={};for(let i=0;i<bs.length-3;i++){const k=bs[i]+bs[i+1]+bs[i+2];if(!t3[k])t3[k]={B:0,S:0};t3[k][bs[i+3]]++;} let s3=0,s3k=bs[0]+bs[1]+bs[2];if(t3[s3k]&&t3[s3k].B+t3[s3k].S>=2)s3=(t3[s3k].B-t3[s3k].S)/(t3[s3k].B+t3[s3k].S);const t2={};for(let i=0;i<bs.length-2;i++){const k=bs[i]+bs[i+1];if(!t2[k])t2[k]={B:0,S:0};t2[k][bs[i+2]]++;} let s2=0,s2k=bs[0]+bs[1];if(t2[s2k]&&t2[s2k].B+t2[s2k].S>=3)s2=(t2[s2k].B-t2[s2k].S)/(t2[s2k].B+t2[s2k].S);return s3*0.6+s2*0.4;}
+        function _ngramScore(sq,r){if(sq.length<12)return 0;const bs=sq.map(x=>x>=5?1:0);const o=Math.floor(r()*4);let tV=0,tW=0;for(let l=3;l<=6;l++){const p=bs.slice(o,o+l).join('');let m=0,nB=0,nS=0;for(let i=o+l;i<bs.length-1;i++){if(bs.slice(i-l,i).join('')===p){m++;if(bs[i]===1)nB++;else nS++;}} if(m>=2){const w=l*m;tV+=((nB-nS)/m)*w;tW+=w;}} return tW>0?(tV/tW):0;}
+        function _streakScore(sq){const bs=sq.map(x=>x>=5?'B':'S');let st=1;for(let i=1;i<Math.min(bs.length,10);i++){if(bs[i]===bs[0])st++;else break;} const d=bs[0]==='B'?1:-1;if(st>=6)return-d*0.95;if(st>=4)return-d*0.70;if(st>=3)return-d*0.45;if(st===2)return-d*0.20;const a6=bs.slice(0,6).join('');if(['BSBSBS','SBSBSB'].includes(a6))return bs[0]==='B'?-0.55:0.55;if(['BSBSB','SBSBS'].includes(bs.slice(0,5).join('')))return bs[0]==='B'?-0.40:0.40;return 0;}
+        function _cycleScore(sq){if(sq.length<20)return 0;const bs=sq.map(x=>x>=5?1:0);let bS=0;for(const p of [3,5,7,10]){let m=0,t=0;for(let i=p;i<Math.min(sq.length,p*4);i++){t++;if(bs[i]===bs[i-p])m++;} const rR=t>0?m/t:0;if(rR>=0.65){const pr=bs[p];const s=(rR-0.5)*2*(pr===1?1:-1);if(Math.abs(s)>Math.abs(bS))bS=s;}} return bS*0.6;}
+        function _freqScore(sq){let bW=0,sW=0;for(let i=0;i<Math.min(sq.length,40);i++){const w=Math.exp(-i*0.07);if(sq[i]>=5)bW+=w;else sW+=w;} return((sW-bW)/(bW+sW))*0.55;}
+        function _momentumScore(sq){if(sq.length<15)return 0;const bs=sq.map(x=>x>=5?1:0);const h=Math.min(10,Math.floor(sq.length/3));const re=bs.slice(0,h).reduce((a,b)=>a+b,0)/h;const ol=bs.slice(h,h*2).reduce((a,b)=>a+b,0)/h;const sh=re-ol;if(Math.abs(sh)>0.3)return sh*0.5;return-sh*0.25;}
+        function _antiRepeatBias(){const r=predHistory.slice(0,3).map(e=>e.predictedBS).filter(Boolean);if(r.length>=3&&r.every(v=>v===r[0])){return r[0]==='BIG'?-0.85:0.85;} if(r.length>=2&&r[0]===r[1]){return r[0]==='BIG'?-0.40:0.40;} return 0;}
+        function _predictNumber(sq,pr,rng){const p=pr==='BIG'?[5,6,7,8,9]:[0,1,2,3,4];const g={};p.forEach(n=>{const i=sq.indexOf(n);g[n]=i<0?sq.length+15:i;});const f={};sq.slice(0,50).forEach(x=>{f[x]=(f[x]||0)+1;});const mF=Math.max(...p.map(n=>f[n]||0))||1;const sC=p.map(n=>({n,s:g[n]*0.5+(mF-(f[n]||0))*0.3+rng()*0.2*sq.length}));sC.sort((a,b)=>b.s-a.s);return sC[0].n;}
+        async function _fetchDeepHistory(t){const ts=Date.now(),b=t==='1m'?`https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json`:`https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json`;const urls=[`${b}?pageSize=100&pageNo=1&ts=${ts}`,`${b}?pageSize=50&pageNo=1&ts=${ts}`,`${b}?pageSize=30&pageNo=1&ts=${ts}`];for(const u of urls){const l=await _fetchWithFallback(u).catch(()=>null);if(l&&l.length>=10)return l;} return null;}
+        async function _aiEngineAnalyze(l,ps){const sq=l.slice(0,80).map(i=>{const n=parseInt(i.number??i.openCode??i.Number??'0');return isNaN(n)?0:Math.min(9,Math.max(0,n));});const se=_buildSeed(ps||Date.now().toString(),sq);const rng=_mkRng(se);if(sq.length<5){const pr=rng()>0.5?'BIG':'SMALL';return{pred:pr,conf:74,predNum:_predictNumber([0,1,2,3,4,5,6,7,8,9],pr,rng),src:'v10'};} const L=[{w:2.8,s:_markovScore(sq)},{w:2.2,s:_ngramScore(sq,rng)},{w:2.5,s:_streakScore(sq)},{w:1.6,s:_cycleScore(sq)},{w:1.8,s:_freqScore(sq)},{w:1.5,s:_momentumScore(sq)},{w:3.0,s:_antiRepeatBias()}];let tS=0,tW=0;L.forEach(x=>{tS+=x.s*x.w;tW+=x.w;});let fS=tS/tW;fS+=(rng()-0.5)*0.12;const pr=fS>=0?'BIG':'SMALL';const pN=_predictNumber(sq,pr,rng);const d=Math.sign(fS);const ag=L.filter(x=>Math.abs(x.s)>0.04&&Math.sign(x.s)===d).length;const ar=ag/L.length;const rC=Math.abs(fS)*25+ar*16+62;const cf=Math.min(97,Math.max(74,Math.round(rC+rng()*3)));return{pred:pr,conf:cf,predNum:pN,src:'v10-dynamic'};}
+        async function makePrediction(l,t){if(!l||l.length<3)return;const tR=l[0].issueNumber??l[0].periodNumber??l[0].IssueNumber??'';const rF=incPeriod(tR),rS=String(rF).slice(-6);if(predHistory.find(e=>e.status==='pending'&&String(e.predictedForFull)===String(rF)))return;const gL='WINGO '+(t==='30s'?'30S':'1M');const ov=document.getElementById('predFetchOverlay'),sT=document.getElementById('pfoSubText'),bF=document.getElementById('pfoBarFill');const fS=['Fetching live API data...','Building period seed...','Running Markov-3 chain...','Scanning cycle patterns...','Anti-repeat guard active...','Signal ready!'];ov.classList.add('show');let pr=0,sI=0;bF.style.width='0%';sT.textContent=fS[0];const fIv=setInterval(()=>{pr+=Math.random()*6+3;if(pr>92)pr=92;bF.style.width=pr+'%';const nS=Math.min(Math.floor(pr/16),fS.length-1);if(nS!==sI){sI=nS;sT.textContent=fS[sI];}},120);let dL=null;try{dL=await _fetchDeepHistory(t).catch(()=>null);}catch(e){} const aL=(dL&&dL.length>l.length)?dL:l;const res=await _aiEngineAnalyze(aL,String(rF));const {pred,conf,predNum}=res;clearInterval(fIv);bF.style.width='100%';sT.textContent='Signal ready!';setTimeout(()=>{ov.classList.remove('show');const cC=numColorClass(predNum),cL=numColorLabel(predNum);const ac=Math.min(97,conf+Math.round(Math.random()*2));document.getElementById('resArea').innerHTML=`<div class="res-lbl">NEXT PREDICTION</div><div class="pred-ball-wrap"><div class="pred-ball">${getBallHTML(predNum)}</div><div class="pred-info"><div class="pred-info-row"><span class="pred-info-lbl">SIZE</span><span class="pred-info-val ${pred==='BIG'?'big':'small'}">${pred}</span></div><div class="pred-info-row"><span class="pred-info-lbl">COLOR</span><span class="pred-info-val ${cC}">${cL}</span></div></div></div><div class="acc-row"><span class="acc-txt">Confidence</span><div class="acc-bw"><div class="acc-b" style="width:${conf}%"></div></div><span class="acc-l">${conf}%</span></div><div class="acc-row"><span class="acc-txt">Accuracy</span><div class="acc-bw"><div class="acc-b" style="width:${ac}%;background:linear-gradient(90deg,#42a5f5,#1565c0)"></div></div><span class="acc-l" style="color:#1565c0;">${ac}%</span></div>`;clearBallSelections();document.getElementById('nball'+predNum)?.classList.add('active');document.getElementById('bsbtnBig').classList.toggle('active',pred==='BIG');document.getElementById('bsbtnSmall').classList.toggle('active',pred==='SMALL');clearColorSelections();const cd={green:'cbtnGreen',violet:'cbtnViolet',red:'cbtnRed'}[cC];if(cd)document.getElementById(cd)?.classList.add('active');document.querySelector('.selector-section')?.classList.add('locked');lastPredicted={period:rS,game:gL,predictedForFull:String(rF),predictedBS:pred,predictedColor:cL,predictedNum:predNum,conf,actualBS:null,actualColor:null,actualNum:null,status:'pending'};addHistoryEntry({...lastPredicted});startBgPolling();},600);}
+        function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+        function clearBallSelections(){for(let i=0;i<10;i++)document.getElementById('nball'+i)?.classList.remove('active');}
+        function clearColorSelections(){['cbtnGreen','cbtnViolet','cbtnRed'].forEach(id=>document.getElementById(id)?.classList.remove('active'));}
+        function selectNum(n){clearBallSelections();document.getElementById('nball'+n).classList.add('active');}
+        function selectColor(c){clearColorSelections();document.getElementById('cbtn'+cap(c)).classList.add('active');}
+        function selectBS(v){document.getElementById('bsbtnBig').classList.toggle('active',v==='big');document.getElementById('bsbtnSmall').classList.toggle('active',v==='small');}
+        let leaderboardInterval = null;
+
+        function openStats(){renderTraders();const s=document.getElementById('statsScreen');s.style.display='flex';requestAnimationFrame(()=>s.classList.add('active'));}
+        function closeStats(){if(leaderboardInterval){clearInterval(leaderboardInterval);leaderboardInterval=null;}const s=document.getElementById('statsScreen');s.classList.remove('active');setTimeout(()=>{s.style.display='none';},300);}
+        function renderTraders() {
+            const traders = getSeededTraders();
+            const formatRupee = val => '₹' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            
+            const r1 = traders.find(t => t.rank === 1);
+            const r2 = traders.find(t => t.rank === 2);
+            const r3 = traders.find(t => t.rank === 3);
+            
+            const podiumHTML = `
+                <!-- No. 2 Rank (Left) -->
+                <div class="podium-card rank-2">
+                    <div class="podium-avatar-wrap">
+                        <div class="podium-crown"><i class="fas fa-crown"></i></div>
+                        <div class="podium-avatar" style="background:${r2.avatarGradient};">
+                            <i class="fas ${r2.avatarIcon}" style="color:#ffffffaa; font-size:1.1rem;"></i>
+                        </div>
+                        <div class="podium-rank-badge">NO.2</div>
+                    </div>
+                    <div class="podium-name">${r2.name}</div>
+                    <div class="podium-amount">${formatRupee(r2.amount)}</div>
+                </div>
+
+                <!-- No. 1 Rank (Center, Elevated) -->
+                <div class="podium-card rank-1">
+                    <div class="podium-avatar-wrap">
+                        <div class="podium-crown"><i class="fas fa-crown"></i></div>
+                        <div class="podium-avatar" style="background:${r1.avatarGradient};">
+                            <i class="fas ${r1.avatarIcon}" style="color:#ffffffdd; font-size:1.5rem;"></i>
+                        </div>
+                        <div class="podium-rank-badge">NO.1</div>
+                    </div>
+                    <div class="podium-name">${r1.name}</div>
+                    <div class="podium-amount" style="color:#e67e22; font-weight:900;">${formatRupee(r1.amount)}</div>
+                </div>
+
+                <!-- No. 3 Rank (Right) -->
+                <div class="podium-card rank-3">
+                    <div class="podium-avatar-wrap">
+                        <div class="podium-crown"><i class="fas fa-crown"></i></div>
+                        <div class="podium-avatar" style="background:${r3.avatarGradient};">
+                            <i class="fas ${r3.avatarIcon}" style="color:#ffffffaa; font-size:1.1rem;"></i>
+                        </div>
+                        <div class="podium-rank-badge">NO.3</div>
+                    </div>
+                    <div class="podium-name">${r3.name}</div>
+                    <div class="podium-amount">${formatRupee(r3.amount)}</div>
+                </div>
+            `;
+            
+            document.getElementById('leaderboardPodium').innerHTML = podiumHTML;
+            
+            let listHTML = '';
+            traders.slice(3).forEach(t => {
+                listHTML += `
+                    <div class="traders-list-item">
+                        <div class="traders-item-left">
+                            <span class="traders-rank-num">${t.rank}</span>
+                            <div class="traders-avatar" style="background:${t.avatarGradient};">
+                                <i class="fas ${t.avatarIcon}"></i>
+                            </div>
+                            <span class="traders-name">${t.name}</span>
+                        </div>
+                        <div class="traders-item-right">
+                            <span class="traders-amount-badge">${formatRupee(t.amount)}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('leaderboardList').innerHTML = listHTML;
+            
+            updateLeaderboardTimer();
+            if (leaderboardInterval) clearInterval(leaderboardInterval);
+            leaderboardInterval = setInterval(updateLeaderboardTimer, 1000);
+        }
+
+        function updateLeaderboardTimer() {
+            const now = Date.now();
+            const msIn12h = 12 * 60 * 60 * 1000;
+            const nextRefresh = (Math.floor(now / msIn12h) + 1) * msIn12h;
+            const diff = nextRefresh - now;
+            
+            if (diff <= 0) {
+                renderTraders();
+                return;
+            }
+            
+            const hours = Math.floor(diff / (60 * 60 * 1000));
+            const minutes = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
+            const seconds = Math.floor((diff % (60 * 1000)) / 1000);
+            
+            const pad = num => String(num).padStart(2, '0');
+            const timerEl = document.getElementById('leaderboardTimerVal');
+            if (timerEl) {
+                timerEl.textContent = `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+            }
+        }
+
+        function getSeededTraders() {
+            const epoch12h = Math.floor(Date.now() / (12 * 60 * 60 * 1000));
+            let seed = epoch12h;
+            
+            function rand() {
+                const x = Math.sin(seed++) * 10000;
+                return x - Math.floor(x);
+            }
+            
+            // Vikki trader is always rank 1 with highest amount
+            const vikkiAmount = 3500000 + Math.floor(rand() * 1400000);
+            
+            const pool = [
+                "Mem***NWU", "MR ***2.0", "DRU***IA", "Mem***1SA", "Mem***CMW",
+                "Mem***ZRI", "Mem***0YK", "Sa***ta", "Mem***N1Q", "Mem***K9A",
+                "Vip***777", "King***99", "Mem***P2W", "Royal***TR", "Deep***01",
+                "Sony***88", "Aman***V", "Shu***m9", "Mem***7XQ", "Anki***t5"
+            ];
+            
+            const shuffled = [...pool];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(rand() * (i + 1));
+                const temp = shuffled[i];
+                shuffled[i] = shuffled[j];
+                shuffled[j] = temp;
+            }
+            
+            const traders = [];
+            
+            traders.push({
+                rank: 1,
+                name: "Vikki trader",
+                amount: vikkiAmount,
+                avatarGradient: "linear-gradient(135deg, #fcd34d, #f59e0b)",
+                avatarIcon: "fa-crown"
+            });
+            
+            const rank2Amount = 1200000 + Math.floor(rand() * 1300000);
+            const rank3Amount = 800000 + Math.floor(rand() * 390000);
+            
+            traders.push({
+                rank: 2,
+                name: shuffled[0],
+                amount: rank2Amount,
+                avatarGradient: "linear-gradient(135deg, #cbd5e1, #64748b)",
+                avatarIcon: "fa-trophy"
+            });
+            
+            traders.push({
+                rank: 3,
+                name: shuffled[1],
+                amount: rank3Amount,
+                avatarGradient: "linear-gradient(135deg, #ffedd5, #ea580c)",
+                avatarIcon: "fa-medal"
+            });
+            
+            const ranges = [
+                [500000, 290000],
+                [350000, 140000],
+                [200000, 140000],
+                [100000, 90000],
+                [50000, 40000],
+                [30000, 19000],
+                [10000, 19000]
+            ];
+            
+            const gradients = [
+                "linear-gradient(135deg, #a855f7, #6b21a8)",
+                "linear-gradient(135deg, #3b82f6, #1d4ed8)",
+                "linear-gradient(135deg, #10b981, #064e3b)",
+                "linear-gradient(135deg, #ec4899, #9d174d)",
+                "linear-gradient(135deg, #f97316, #9a3412)",
+                "linear-gradient(135deg, #14b8a6, #0f766e)",
+                "linear-gradient(135deg, #6366f1, #3730a3)"
+            ];
+            
+            const icons = [
+                "fa-user-ninja", "fa-user-shield", "fa-user-tie", "fa-user-secret", 
+                "fa-user-graduate", "fa-user-astronaut", "fa-circle-user"
+            ];
+            
+            for (let r = 4; r <= 10; r++) {
+                const [base, add] = ranges[r - 4];
+                const amt = base + Math.floor(rand() * add);
+                traders.push({
+                    rank: r,
+                    name: shuffled[r - 2],
+                    amount: amt,
+                    avatarGradient: gradients[(epoch12h + r) % gradients.length],
+                    avatarIcon: icons[(epoch12h + r) % icons.length]
+                });
+            }
+            
+            return traders;
+        }
+        document.addEventListener('DOMContentLoaded',function(){const b=document.getElementById('logoutBtn');if(b){b.addEventListener('click',function(){if(typeof stopAll==='function')stopAll();if(typeof stopBgPolling==='function')stopBgPolling();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen1').classList.add('active');wingoOpen=false;document.getElementById('analyzerWrap')?.classList.remove('open');document.getElementById('predSec')?.classList.remove('open');showToast('Logged out');});}});
+    </script>
+</body>
+</html>
